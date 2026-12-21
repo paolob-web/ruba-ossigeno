@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoraggio Ossigeno Globale</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background-color: #08090c;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px 20px 60px 20px;
+        }
+        h1 {
+            font-size: clamp(1.3rem, 3.2vw, 2rem);
+            max-width: 680px;
+            margin: 0 0 28px 0;
+            font-weight: 700;
+            color: #f1f5f9;
+            letter-spacing: -0.4px;
+            line-height: 1.35;
+        }
+        .subtitle {
+            display: block;
+            font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+            font-weight: 400;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+        /* Scocca esterna stile display eliminacode */
+        .led-casing {
+            background: linear-gradient(145deg, #242426 0%, #111113 50%, #070708 100%);
+            padding: clamp(16px, 3.5vw, 28px);
+            border-radius: 16px;
+            border-top: 2px solid #3a3a3e;
+            border-left: 2px solid #323236;
+            border-right: 3px solid #040404;
+            border-bottom: 4px solid #040404;
+            box-shadow: 14px 20px 35px rgba(0, 0, 0, 0.9);
+            margin-bottom: 34px;
+            max-width: 100%;
+        }
+        /* Schermo interno nero ad alto contrasto */
+        .led-screen {
+            background-color: #030304;
+            border-radius: 8px;
+            padding: clamp(18px, 4vw, 32px) clamp(20px, 5vw, 44px);
+            box-shadow: inset 0 4px 18px rgba(0, 0, 0, 1);
+            border: 2px solid #18181b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        canvas {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #25D366;
+            color: #07080c;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 14px 28px;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.55);
+        }
+        .whatsapp-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+        footer {
+            position: fixed;
+            bottom: 14px;
+            font-size: 0.75rem;
+            color: #64748b;
+            padding: 0 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>
+        Persone che in questo momento rubano ossigeno
+        <span class="subtitle">(calcoli effettuati dal doc Liut)</span>
+    </h1>
+
+    <div class="led-casing">
+        <div class="led-screen">
+            <canvas id="ledCanvas" width="460" height="170"></canvas>
+        </div>
+    </div>
+
+    <a href="#" id="whatsapp-link" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.73.71 5.4 2.06 7.76L.36 31.64l8.08-2.12A15.43 15.43 0 0 0 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.38c-2.42 0-4.79-.65-6.86-1.88l-.49-.29-5.1 1.34 1.36-4.97-.32-.51A12.82 12.82 0 0 1 3.12 16C3.12 8.9 8.9 3.12 16 3.12S28.88 8.9 28.88 16 23.1 28.88 16 28.88zm7.06-9.64c-.39-.19-2.29-1.13-2.64-1.26-.35-.13-.61-.19-.87.19-.26.39-1 1.26-1.22 1.52-.23.26-.45.29-.84.1-.39-.19-1.64-.6-3.12-1.92-1.15-1.03-1.93-2.3-2.16-2.69-.23-.39-.02-.6.17-.79.18-.17.39-.45.58-.68.19-.23.26-.39.39-.65.13-.26.06-.48-.03-.68-.1-.19-.87-2.09-1.19-2.86-.31-.75-.63-.65-.87-.66h-.74c-.26 0-.68.1-1.03.48-.35.39-1.35 1.32-1.35 3.22s1.38 3.74 1.58 4c.19.26 2.72 4.15 6.59 5.82.92.4 1.64.64 2.2.82.92.29 1.76.25 2.42.15.74-.11 2.29-.94 2.61-1.84.32-.9.32-1.68.23-1.84-.1-.16-.36-.26-.75-.45z"/>
+        </svg>
+        Condividi su WhatsApp
+    </a>
+
+    <footer>Pagina a scopo puramente satirico. Dati generati casualmente in tempo reale.</footer>
+
+    <script>
+        const canvas = document.getElementById('ledCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const FONT_LED = {
+            '0': ["01110","10001","10001","10001","10001","10001","10001","10001","01110"],
+            '1': ["00100","01100","10100","00100","00100","00100","00100","00100","11111"],
+            '2': ["01110","10001","00001","00010","00100","01000","10000","10000","11111"],
+            '3': ["01110","10001","00001","00001","00110","00001","00001","10001","01110"],
+            '4': ["00010","00110","01010","10010","11111","00010","00010","00010","00010"],
+            '5': ["11111","10000","10000","11110","00001","00001","00001","10001","01110"],
+            '6': ["01110","10001","10000","10000","11110","10001","10001","10001","01110"],
+            '7': ["11111","00001","00010","00010","00100","00100","01000","01000","01000"],
+            '8': ["01110","10001","10001","10001","01110","10001","10001","10001","01110"],
+            '9': ["01110","10001","10001","10001","01111","00001","00001","10001","01110"],
+            '%': ["11001","11001","00010","00010","00100","01000","01000","10011","10011"]
+        };
+
+        function disegnaDisplay(testo) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const raggio = 6.2;
+            const passo = 16;
+            const spazioCaratteri = 20;
+            const colsPerChar = 5;
+            const rowsPerChar = 9;
+
+            const larghezzaTotale = (testo.length * colsPerChar * passo) + ((testo.length - 1) * spazioCaratteri);
+            const startX = (canvas.width - larghezzaTotale) / 2 + raggio;
+            const startY = (canvas.height - (rowsPerChar * passo)) / 2 + raggio;
+
+            for (let c = 0; c < testo.length; c++) {
+                const matrice = FONT_LED[testo[c]];
+                if (!matrice) continue;
+
+                const offsetX = startX + c * (colsPerChar * passo + spazioCaratteri);
+
+                for (let r = 0; r < rowsPerChar; r++) {
+                    for (let col = 0; col < colsPerChar; col++) {
+                        const x = offsetX + col * passo;
+                        const y = startY + r * passo;
+                        const acceso = matrice[r][col] === '1';
+
+                        ctx.beginPath();
+                        ctx.arc(x, y, raggio, 0, Math.PI * 2);
+
+                        if (acceso) {
+                            ctx.shadowColor = '#ff1e00';
+                            ctx.shadowBlur = 16;
+                            ctx.fillStyle = '#ff3b1f';
+                            ctx.fill();
+
+                            ctx.shadowBlur = 0;
+                            ctx.beginPath();
+                            ctx.arc(x, y, raggio * 0.48, 0, Math.PI * 2);
+                            ctx.fillStyle = '#ffffff';
+                            ctx.fill();
+                        } else {
+                            ctx.shadowBlur = 0;
+                            ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+                            ctx.fill();
+                        }
+                    }
+                }
+            }
+        }
+
+        function aggiornaContatore() {
+            const min = 60;
+            const max = 100;
+            const valore = Math.floor(Math.random() * (max - min + 1)) + min;
+
+            disegnaDisplay(valore + '%');
+
+            const messaggio = `🚨 Allerta rilevata (calcoli doc Liut): in questo momento il ${valore}% delle persone sta rubando ossigeno! Controlla in diretta: ${window.location.href}`;
+            document.getElementById('whatsapp-link').href = `https://wa.me{encodeURIComponent(messaggio)}`;
+        }
+
+        aggiornaContatore();
+        setInterval(aggiornaContatore, 2000);
+    </script>
+
+</body>
+</html>
