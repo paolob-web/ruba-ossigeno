@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Monitoraggio Ossigeno Globale</title>
-    <meta property="og:title" content="Monitoraggio Ossigeno Globale">
-    <meta property="og:description" content="Persone che in questo momento rubano ossigeno (calcoli effettuati dal doc Liut).">
-    <meta property="og:url" content="https://github.io">
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -201,10 +198,10 @@
         }
 
         document.getElementById('whatsapp-btn').addEventListener('click', function() {
-            const linkSito = "https://github.io";
+            const linkSito = "https://" + "paolob-web.github.io" + "/ruba-ossigeno/";
             const testo = "Allerta rilevata (calcoli doc Liut): in questo momento il " + valoreAttuale + "% delle persone sta rubando ossigeno! Controlla in diretta: " + linkSito;
-            const urlWhatsApp = "https://whatsapp.com" + encodeURIComponent(testo);
-            window.location.href = urlWhatsApp;
+            const baseWa = "https://" + "https://whatsapp.com" + "/send?text=";
+            window.location.href = baseWa + encodeURIComponent(testo);
         });
 
         aggiornaContatore();
