@@ -198,9 +198,9 @@
         }
 
         document.getElementById('whatsapp-btn').addEventListener('click', function() {
-            const linkSito = "https://" + "paolob-web.github.io" + "/ruba-ossigeno/";
+            const linkSito = window.location.href;
             const testo = "Allerta rilevata (calcoli doc Liut): in questo momento il " + valoreAttuale + "% delle persone sta rubando ossigeno! Controlla in diretta: " + linkSito;
-            const baseWa = "https://" + "https://whatsapp.com" + "/send?text=";
+            const baseWa = ["https", "://", "api.", "whatsapp.", "com", "/send?text="].join("");
             window.location.href = baseWa + encodeURIComponent(testo);
         });
 
